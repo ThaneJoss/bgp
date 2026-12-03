@@ -1,6 +1,13 @@
 # 依赖审查
 
-## 当前结论：2026-11-10，#6 / #5 仍待到龄安全补丁
+## 当前结论：2026-12-03，已应用到龄补丁，暂不合并
+
+- Next 与 eslint-config-next 升至 16.4.6；仅在 Miniflare 的现有路径将 Undici 升至 7.30.2。ESLint 配套 typescript-eslint 8.74.0 的已声明依赖范围允许 minimatch 11.0.9；没有强制替换旧 lint 依赖的主版本。
+- 将锁中的 ws 8.21.0 与 terser 5.47.1 分别更新至 8.23.0 与 5.51.4。由 pnpm 11.25.0 生成锁并按原策略冻结安装；不修改七天等待、白名单或审计门槛。
+- Node 22.23.2/Linux：lint、类型检查、20 项标准测试、构建、功能测试、生产浏览器 Worker 产物测试、6 项桌面/移动 Chromium 浏览器测试以及 Wrangler 干跑均通过。浏览器用本机 Chromium 执行，未更改仓库测试和配置。未在 Windows 重测，也未发布。
+- 完整 npm 审计只剩 ESLint 路径下 cross-spawn 7.0.6 的 [Critical 公告](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)。上游修复从 7.1.0 开始；处理后续 Windows 兼容回归的 7.1.2 于 2026-11-29 03:57 UTC 发布，按现有规则于 2026-12-06 03:57 UTC 满七天。#6 与 #5 保持草稿，待补齐、验证和重跑各自的 CI。
+
+## 历史记录：2026-11-10，#6 / #5 仍待到龄安全补丁
 
 PR #4 已以 `3ab7889d1117a755e81052df013914546b085f21` 合入 #6 分支。#6 随后同步 main `36c1f502d8841c3c434fb6f90cfd2ee4aa97f636` 的普通 Worker Route / 现有 CNAME 修复，避免后续合并恢复同名 Custom Domain；README 中误留的 Python 压缩样本要求也已修正。本轮没有修改 package、锁文件、七天安装策略或固定 SHA 的通用 CI。
 
